@@ -34,6 +34,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route(path: '/importer')]
+#[IsGranted('IS_AUTHENTICATED_FULLY')]
 #[IsGranted('importer')]
 final class ImportController extends AbstractController
 {
