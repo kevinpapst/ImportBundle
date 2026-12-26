@@ -65,6 +65,9 @@ final class TimesheetImporter extends AbstractTimesheetImporter implements Impor
         return $this->translatedHeader;
     }
 
+    /**
+     * @return array{}|list{0: string, 1?: string, 2?: string, 3?: string, 4?: string, 5?: string, 6?: string, 7?: string}
+     */
     public function checkHeader(array $header): array
     {
         $known = [];

@@ -70,6 +70,9 @@ final class ProjectImporter implements ImporterInterface
     {
     }
 
+    /**
+     * @return array<string>
+     */
     public function checkHeader(array $header): array
     {
         return array_diff(self::$supportedHeader, $header);
@@ -114,7 +117,6 @@ final class ProjectImporter implements ImporterInterface
         $projects = []; // [ImportRow, Project|null]
         $failureRows = 0;
         foreach ($rows as $row) {
-            $project = null;
             try {
                 $project = $this->convertEntryToProject($row->getData());
                 $errors = $this->validator->validate($project);
@@ -176,7 +178,7 @@ final class ProjectImporter implements ImporterInterface
             $createdCustomers = 0;
             $createdProjects = 0;
             $updatedProjects = 0;
-            foreach ($projects as [$row, $project]) {
+            foreach ($projects as [, $project]) {
                 if ($project !== null) {
                     /** @var Customer $customer */
                     $customer = $project->getCustomer();

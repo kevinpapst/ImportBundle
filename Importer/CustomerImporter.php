@@ -89,6 +89,9 @@ final class CustomerImporter implements ImporterInterface
     {
     }
 
+    /**
+     * @return array<string>
+     */
     public function checkHeader(array $header): array
     {
         return array_diff(self::$supportedHeader, $header);
@@ -126,7 +129,6 @@ final class CustomerImporter implements ImporterInterface
         $customers = []; // [ImportRow, Customer|null]
         $failureRows = 0;
         foreach ($rows as $row) {
-            $customer = null;
             try {
                 $customer = $this->convertEntryToCustomer($row->getData());
                 $errors = $this->validator->validate($customer);
@@ -192,7 +194,7 @@ final class CustomerImporter implements ImporterInterface
         if (!$data->hasErrors()) {
             $createdCustomers = 0;
             $updatedCustomers = 0;
-            foreach ($customers as [$row, $customer]) {
+            foreach ($customers as [, $customer]) {
                 if ($customer !== null) {
                     if ($customer->isNew()) {
                         $createdCustomers++;

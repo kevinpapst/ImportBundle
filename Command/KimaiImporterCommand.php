@@ -699,7 +699,7 @@ final class KimaiImporterCommand extends Command
         $evm = $this->entityManager->getEventManager();
         $allListener = $evm->getAllListeners();
         foreach ($allListener as $event => $listeners) {
-            foreach ($listeners as $hash => $object) {
+            foreach ($listeners as $object) {
                 if ($object instanceof DataSubscriberInterface) {
                     $evm->removeEventListener([$event], $object);
                 }
@@ -1285,10 +1285,10 @@ final class KimaiImporterCommand extends Command
         // re-cache all projects
         $this->projects = [];
         /** @var ProjectRepository $repo */
-        $repo = $entityManager->getRepository(Project::class); // @phpstan-ignore varTag.type
+        $repo = $entityManager->getRepository(Project::class);
         $qb = $repo->createQueryBuilder('p');
         $query = $qb->select('p');
-        $projects = $repo->getProjects($query->getQuery()); // @phpstan-ignore argument.type
+        $projects = $repo->getProjects($query->getQuery());
 
         foreach ($projects as $project) {
             $oldId = $project->getMetaField(self::METAFIELD_NAME)?->getValue();
@@ -1301,11 +1301,11 @@ final class KimaiImporterCommand extends Command
         $this->activities = [];
 
         /** @var ActivityRepository $repo */
-        $repo = $entityManager->getRepository(Activity::class); // @phpstan-ignore varTag.type
+        $repo = $entityManager->getRepository(Activity::class);
         $qb = $repo->createQueryBuilder('a');
         $query = $qb->select('a');
         /** @var array<Activity> $activities */
-        $activities = $repo->getActivities($query->getQuery()); // @phpstan-ignore argument.type
+        $activities = $repo->getActivities($query->getQuery());
 
         foreach ($activities as $activity) {
             $oldActivity = $activity->getMetaField(self::METAFIELD_NAME)?->getValue();
@@ -1319,10 +1319,10 @@ final class KimaiImporterCommand extends Command
         $this->users = [];
 
         /** @var UserRepository $repo */
-        $repo = $entityManager->getRepository(User::class); // @phpstan-ignore varTag.type
+        $repo = $entityManager->getRepository(User::class);
         $qb = $repo->createQueryBuilder('u');
         $query = $qb->select('u');
-        $users = $repo->getUsers($query->getQuery()); // @phpstan-ignore argument.type
+        $users = $repo->getUsers($query->getQuery());
 
         foreach ($users as $user) {
             $oldId = $user->getPreferenceValue(self::METAFIELD_NAME);
@@ -2059,7 +2059,7 @@ final class KimaiImporterCommand extends Command
         $entityManager = $this->getDoctrine()->getManager();
 
         // validate and persist each team
-        foreach ($newTeams as $oldId => $team) {
+        foreach ($newTeams as $team) {
             if (!$this->validateImport($io, $team)) {
                 throw new Exception('Failed to validate team: ' . $team->getName());
             }
@@ -2072,8 +2072,8 @@ final class KimaiImporterCommand extends Command
                             'Created team: %s with %s users, %s projects and %s customers.',
                             $team->getName() ?? 'unknown',
                             \count($team->getUsers()),
-                            \count($team->getProjects()),
-                            \count($team->getCustomers())
+                            \count($team->getProjects()), // @phpstan-ignore method.internal
+                            \count($team->getCustomers()) // @phpstan-ignore method.internal
                         )
                     );
                 }

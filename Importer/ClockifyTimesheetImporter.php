@@ -46,6 +46,9 @@ final class ClockifyTimesheetImporter extends AbstractTimesheetImporter implemen
         return \count($result) === 0;
     }
 
+    /**
+     * @return array<string>
+     */
     public function checkHeader(array $header): array
     {
         return array_diff(self::$supportedHeader, $header);

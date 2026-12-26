@@ -64,7 +64,7 @@ final class ImporterService
         $evm = $this->entityManager->getEventManager();
         $allListener = $evm->getAllListeners();
         foreach ($allListener as $event => $listeners) {
-            foreach ($listeners as $hash => $object) {
+            foreach ($listeners as $object) {
                 if ($object instanceof DataSubscriberInterface) {
                     $evm->removeEventListener([$event], $object);
                 }

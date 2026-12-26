@@ -65,6 +65,9 @@ final class GrandtotalCustomerImporter implements ImporterInterface
     {
     }
 
+    /**
+     * @return array<string>
+     */
     public function checkHeader(array $header): array
     {
         return array_diff(self::$supportedHeader, $header);
@@ -98,7 +101,6 @@ final class GrandtotalCustomerImporter implements ImporterInterface
         // Pass 1: build + validate all rows — nothing is saved
         $customers = []; // [ImportRow, Customer|null]
         foreach ($rows as $row) {
-            $customer = null;
             try {
                 $customer = $this->convertEntryToCustomer($row->getData());
 
@@ -124,7 +126,7 @@ final class GrandtotalCustomerImporter implements ImporterInterface
         // Pass 2: save only when every row passed validation
         if (!$data->hasErrors()) {
             $createdCustomers = 0;
-            foreach ($customers as [$row, $customer]) {
+            foreach ($customers as [, $customer]) {
                 if ($customer !== null) {
                     $this->customerService->saveCustomer($customer);
                     $createdCustomers++;

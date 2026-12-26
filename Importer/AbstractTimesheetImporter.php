@@ -77,7 +77,6 @@ abstract class AbstractTimesheetImporter
      */
     public function importRow(Duration $durationParser, ImportData $data, ImportRow $row): ?Timesheet
     {
-        $timesheet = null;
         try {
             /** @var array<string, bool|string|int> $record */
             $record = $row->getData();
