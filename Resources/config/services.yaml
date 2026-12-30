@@ -6,4 +6,4 @@ services:
 
     KimaiPlugin\ImportBundle\:
         resource: '../../*'
-        exclude: '../../{Model,DependencyInjection,Resources}'
+        exclude: '../../{Model,DependencyInjection,Resources,tests,vendor}'
